@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopWise – Smart Shopping &amp; Bill Tracker</title>
+<link rel="icon" href="assets/icons/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <img src="assets/icons/favicon.svg" alt="" width="44" height="44">
+  <div><h1>ShopWise</h1><p>Your Smart Shopping Companion</p></div>
+  <div class="when"><span id="date"></span><span id="status"></span></div>
+</header>
+<main>
+  <section class="hero" aria-live="polite">
+    <p>Your Shopping Total</p><strong id="heroTotal"></strong>
+    <small>Your shopping expenses are updating live.</small>
+    <button class="btn mint" data-act="new">+ Add Product</button>
+  </section>
+  <section class="stats" id="stats"></section>
+  <div class="cols">
+    <div>
+      <section class="card" id="quickBox"></section>
+      <section class="card">
+        <h2>Shopping list</h2>
+        <input id="search" type="search" placeholder="Search by name" aria-label="Search products">
+        <div class="row">
+          <select id="filter" aria-label="Filter by category"></select>
+          <select id="sort" aria-label="Sort products">
+            <option value="new">Recently added</option><option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option><option value="az">Alphabetical</option>
+          </select>
+        </div>
+        <ul id="list"></ul>
+      </section>
+    </div>
+    <aside>
+      <section class="card">
+        <h2>Budget</h2>
+        <label>Shopping budget (₹)<input id="budget" type="number" min="0" step="0.01" inputmode="decimal"></label>
+        <div class="bar"><i id="budgetBar"></i></div><p id="budgetText"></p>
+      </section>
+      <section class="card">
+        <h2>Discount</h2>
+        <div class="row">
+          <select id="discType" aria-label="Discount type"><option value="pct">Percent (%)</option><option value="flat">Flat (₹)</option></select>
+          <input id="discVal" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" aria-label="Discount value">
+        </div>
+      </section>
+      <section class="card"><h2>Summary</h2><dl id="summary"></dl>
+        <button class="btn" data-act="receipt">Generate Receipt</button>
+        <button class="btn alt" data-act="csv">Export CSV</button>
+      </section>
+      <section class="card"><h2>Spending by category</h2><div id="cats"></div></section>
+      <button class="btn alt" data-act="reset">Start new shopping</button>
+      <button class="btn danger" data-act="clear">Clear all data</button>
+    </aside>
+  </div>
+</main>
+<div class="sticky"><div><small>Running bill</small><b id="stickyTotal"></b></div><button class="btn mint" data-act="new">+ Add</button></div>
+
+<dialog id="formBox" aria-labelledby="formTitle">
+  <form id="form" novalidate>
+    <h2 id="formTitle">Add Product</h2>
+    <label>Product name *<input name="name" maxlength="60" autocomplete="off"></label>
+    <label>Description<input name="desc" maxlength="100"></label>
+    <label>Notes (brand, quality)<input name="notes" maxlength="100"></label>
+    <label>Category<select name="cat" id="cat"></select></label>
+    <label>Pricing type<select name="type"><option value="fixed">Fixed price (packet/unit)</option><option value="weight">By weight (per kg)</option></select></label>
+    <label><span id="priceLabel"></span><input name="price" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label class="f">Number of packets/units<input name="qty" type="number" min="0" step="any" inputmode="decimal"></label>
+    <label class="w">Weight entry<select name="wmode"><option value="split">Kg + grams</option><option value="dec">Decimal kg</option></select></label>
+    <div class="row w split">
+      <label>Kilograms<input name="kg" type="number" min="0" step="1" inputmode="numeric"></label>
+      <label>Grams<input name="g" type="number" min="0" step="1" inputmode="numeric"></label>
+    </div>
+    <label class="w dec">Weight in kg<input name="dec" type="number" min="0" step="0.001" inputmode="decimal"></label>
+    <p class="calc">Calculated total <b id="calc"></b></p>
+    <p id="error" role="alert"></p>
+    <div class="row"><button type="button" class="btn alt" data-act="close">Cancel</button><button class="btn" id="save">Add Product</button></div>
+  </form>
+</dialog>
+<dialog id="receiptBox" aria-label="Receipt">
+  <div id="receipt"></div>
+  <div class="row"><button class="btn alt" data-act="close">Close</button><button class="btn" data-act="print">Print / Save PDF</button></div>
+</dialog>
+<div id="printArea"></div>
+<div id="toast" role="status"></div>
+<script src="js/script.js"></script>
+</body>
+</html>
